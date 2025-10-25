@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Information</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 15px;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    font-family: 'Poppins', sans-serif;
+    color: #f2f2f2;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  /* Glass Base Style */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 30px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.6;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45),
+                0 0 25px rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: scale(1.01);
+    box-shadow:
+      0 15px 40px rgba(0, 0, 0, 0.6),
+      0 0 35px rgba(255, 255, 255, 0.15);
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #ffd166;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+
+  /* Professor Card */
+  .professor {
+    background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+    border: 2px solid rgba(255, 209, 102, 0.5);
+    box-shadow: 0 0 25px rgba(255, 209, 102, 0.4);
+    animation: glowProf 3s ease-in-out infinite alternate;
+  }
+
+  .professor h2 {
+    color: #ffeaa7;
+    font-size: 1.8rem;
+  }
+
+  @keyframes glowProf {
+    0% { box-shadow: 0 0 15px rgba(255, 209, 102, 0.3); }
+    100% { box-shadow: 0 0 30px rgba(255, 209, 102, 0.6); }
+  }
+
+  /* Team Card */
+  .team-card {
+    text-align: center;
+  }
+
+  /* Leader Wide Card */
+  .leader-card {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 255, 255, 0.05));
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+    padding: 18px;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+  }
+
+  .leader-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+  }
+
+  .leader-card h3 {
+    margin: 0;
+    color: #ffeb3b;
+    font-size: 1.5rem;
+  }
+
+  .leader-card p {
+    margin: 5px 0 0;
+    font-size: 0.95rem;
+    color: #fff7c0;
+  }
+
+  /* Team Grid Below Leader */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+  }
+
+  .team-member {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: #f1faee;
+    transition: 0.3s ease;
+  }
+
+  .team-member:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+  }
+
+  /* Programmer Card */
+  .programmer {
+    background: linear-gradient(145deg, rgba(58, 66, 86, 0.6), rgba(94, 114, 228, 0.2));
+    border: 2px solid rgba(94, 114, 228, 0.5);
+    box-shadow: 0 0 20px rgba(94, 114, 228, 0.4);
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  .programmer h2 {
+    color: #aee6ff;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .programmer h2::after {
+    content: "👨‍💻";
+    margin-left: 8px;
+    font-size: 1.2rem;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0.4; }
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 15px rgba(94, 114, 228, 0.4); }
+    100% { box-shadow: 0 0 25px rgba(167, 255, 235, 0.6); }
+  }
+
+  .contact {
+    margin-top: 10px;
+  }
+
+  .contact button {
+    margin-right: 8px;
+    background: linear-gradient(135deg, #06beb6, #48b1bf);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .contact button:hover {
+    background: linear-gradient(135deg, #00a896, #02c39a);
+    transform: scale(1.05);
+  }
+
+  .back-button {
+    align-self: center;
+    margin-top: 25px;
+    padding: 12px 26px;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, #ef476f, #ff9a8b);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .back-button:hover {
+    background: linear-gradient(135deg, #e63946, #ff758c);
+    transform: scale(1.05);
+  }
+
+  /* Responsive Tweaks */
+  @media (max-width: 600px) {
+    h1 { font-size: 1.6rem; }
+    .leader-card h3 { font-size: 1.3rem; }
+    .team-member { font-size: 0.8rem; padding: 8px; }
+  }
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Professor -->
+    <div class="glass-card professor">
+      <h2>PROF. YASAMIN MOHAMMED</h2>
+      <p><strong>Role:</strong> Supervisor</p>
+    </div>
+
+    <!-- Team -->
+    <div class="glass-card team-card">
+      <h1>Our Team</h1>
+
+      <!-- Leader Wide Card -->
+      <div class="leader-card">
+        <h3>DR. Abdallah Tarek</h3>
+        <p><strong>Role:</strong> Project Leader - Website Designer</p>
+      </div>
+
+      <!-- Other Team Members -->
+      <div class="team-grid">
+        <div class="team-member">DR. Shahd Hany</div>
+        <div class="team-member">DR. Ali Hassan</div>
+        <div class="team-member">DR. Shaza Mohammed</div>
+        <div class="team-member">DR. Philopatir Raafat</div>
+        <div class="team-member">DR. Kerolos Sameh</div>
+        <div class="team-member">DR. Abdelrhman Hossam</div>
+        <div class="team-member">DR. Abdelrahman Nasser</div>
+        <div class="team-member">DR. Adnan Ashraf</div>
+        <div class="team-member">DR. Arafa Abdelaziz</div>
+        <div class="team-member">DR. Abdallah Mohammed</div>
+        <div class="team-member">DR. Mohammed Hassan</div>
+      </div>
+    </div>
+
+    <!-- Programmer -->
+    <div class="glass-card programmer">
+      <h2>Abdalla Waleed</h2>
+      <p><strong>University:</strong> Zewail City of Science and Technology</p>
+      <p><strong>ID:</strong> 202511907</p>
+      <p><strong>Role:</strong> Programmer</p>
+      <div class="contact">
+        <button onclick="window.open('https://wa.me/201004183707?text=Hello%20Abdalla!%20I%20want%20to%20contact%20you.')">💬 WhatsApp</button>
+        <button onclick="window.open('https://mail.google.com/mail/?view=cm&fs=1&to=abdallawaleed1234t@gmail.com')">📧 Gmail</button>
+      </div>
+    </div>
+
+    <a href="1.html" class="back-button">⬅ Go Back</a>
+  </div>
+</body>
+</html>

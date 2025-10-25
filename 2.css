@@ -1,0 +1,259 @@
+body {
+
+background-repeat: no-repeat;
+background: fixed;
+background-size: cover;
+background-image: url("a543a858-7893-49bf-87ef-1c45a464dfc6.jpg");
+ font-family: Arial, sans-serif;
+
+}
+
+
+
+/* 🌗 Toggle button */
+.theme-toggle {
+  position: fixed;
+  top: 150px;
+  left: 25px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  z-index: 200;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Icon animation */
+.icon {
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+/* Smooth transitions for theme elements */
+body,
+.custom-card,
+.texth1,
+.topic {
+  transition: background 0.6s ease, color 0.6s ease, background-image 0.8s ease;
+}
+
+
+
+.div_logo {
+  width: 100%;                 /* full width (edge to edge) */
+  height: 100px;               /* header height */
+  position: fixed;             /* stay at the top */
+  top: 0;
+  left: 0;
+ right: 0;
+  display: flex;               /* align logo and title */
+  align-items: center;
+  gap: 15px;
+  padding: 0 0px;             /* space on sides */
+
+  background: rgba(146, 19, 19, 0.1); /* transparent white */
+  backdrop-filter: blur(10px);          /* glass effect (the magic part) */
+  -webkit-backdrop-filter: blur(10px);  /* for Safari */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* subtle line */
+
+  color: white;
+  font-family: Arial, sans-serif;
+  z-index: 2;                 /* stays above other elements */
+}
+
+
+
+.logo1 {
+   position: fixed;
+  position: absolute;
+  top: 10px;              /* moves the logo above the header */
+  left: 10px;              /* distance from the left edge */
+  z-index: 20;             /* make sure it stays on top */
+}
+
+.logo1 img {
+   position: fixed;
+  width: 95px;             
+  height: 85px;
+  border-radius: 5%;
+  background: rgba(255, 255, 255, 0);       /* slight transparent bg */
+}
+
+
+
+.logo2 {
+   position: fixed;
+  position: absolute;
+  top: 10px;              /* moves the logo above the header */
+  right: 10px;              /* distance from the left edge */
+  z-index: 20;             /* make sure it stays on top */
+}
+
+.logo2 img {
+  position: fixed;
+  position: relative;
+  right: 0;
+  width: 95px;             
+  height: 85px;
+  border-radius: 5%;
+  background: rgba(255, 255, 255, 0);       /* slight transparent bg */
+}
+
+.texth1 {
+  position: fixed;
+}
+.texth1 {
+  position: fixed;
+  position: relative;        /* allows free positioning */
+  top: 0px;                 /* distance from top */
+  left: 50%;                 /* middle of the screen */
+  transform: translateX(-50%); /* center perfectly */
+  color:  #ac6514;;
+  font-size: clamp(1.5rem, 3vw, 2.5rem); /* responsive font size */
+  text-shadow: 2px 2px 8px rgba(58, 56, 56, 0.486);
+  font-weight: bold;
+  text-align: center;
+  width: 100%;  
+  font-family: "BBH Sans Bogle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  z-index: 100;
+justify-content: space-between;
+}
+
+.topic {
+  position: absolute;
+  left: 50%;
+  top: 100px;
+  transform: translate(-50%, -50%);
+  color: #ac6514;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  text-align: center;
+  font-family: "BBH Sans Bogle", sans-serif;
+  font-weight: 200;
+  white-space: nowrap;
+  overflow: hidden;           /* hides text until "typed" */
+  border-right: 3px solid #fff; /* blinking cursor */
+  width: 0;                   /* start with no width */
+  animation: typing 3s steps(20) forwards, blink 0.7s step-end infinite;
+}
+
+/* Typewriter animation */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 63%;
+  }
+}
+
+/* Cursor blink animation */
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* 🔹 Stop the cursor after typing finishes */
+.texth1.typing-done {
+  border-right: none;
+}
+
+.bbh-sans-bogle-regular {
+  font-family: "BBH Sans Bogle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* 🔹 Container that holds all cards */
+.cards-container {
+  margin: 150px auto 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+  gap: 25px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  justify-items: center;
+    font-family: "BBH Sans Bogle", sans-serif;
+  font-weight: 250;
+  font-style: normal;
+}
+
+/* Each card acts as a link */
+.custom-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  color: #773a3a;
+  text-align: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 350px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.custom-card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.custom-card:hover .custom-card-img {
+  transform: scale(1.05);
+}
+
+.custom-card-body {
+  padding: 20px;
+}
+
+.custom-card-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  
+}
+
+.custom-card-text {
+  font-size: 0.95rem;
+  color: #740000;
+  margin-bottom: 15px;
+}
+
+/* ✅ Responsive design */
+@media (max-width: 992px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 per row on tablets */
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-container {
+    grid-template-columns: 1fr; /* 1 per row on phones */
+  }
+}
+
